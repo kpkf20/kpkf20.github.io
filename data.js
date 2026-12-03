@@ -8,6 +8,7 @@ const APPLY_EMAIL = "a01075283582@gmail.com";
 
 /* 보도자료: 최신 기사를 맨 위에 추가하세요. { 제목, 주소, 날짜 } */
 const PRESS = [
+  { title: "대한민국파워지식교육협회-대한민국 파크골프 연맹, 성주무릉도원 파크골프장과 업무협약 체결", url: "https://www.skypress.co.kr/news/articleView.html?idxno=165049", date: "2026.11.29" },
   { title: "(사)대한민국 파크골프 연맹 김건우 총괄본부장, 우천 속에서도 심판 현장실습 교육 진행", url: "https://www.skypress.co.kr/news/articleView.html?idxno=153716", date: "2026.11.02" },
   { title: "(사)대한민국파워지식교육협회–가수인생활 엔터테인먼트, 상생 발전 위한 업무협약 체결", url: "https://www.skypress.co.kr/news/articleView.html?idxno=153715", date: "2026.11.02" },
   { title: "(사)대한민국 파크골프 연맹, 파크골프 지도자·심판 1급 자격증반 교육", url: "https://www.skypress.co.kr/news/articleView.html?idxno=153713", date: "2026.11.02" },
