@@ -303,3 +303,61 @@ if (document.getElementById("hero-slider")) {
   });
   show(0); setPaused(userPaused);
 }
+
+/* 갤러리: data.js의 GALLERY로 앨범을 그리고, 누르면 크게 보기 */
+if (document.getElementById("gallery-albums") && typeof GALLERY !== "undefined") {
+  const box = document.getElementById("gallery-albums");
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  const PAGE = 24;
+  let list = [], cur = 0, album = null, lastBtn = null;
+  function show(i) {
+    cur = (i + list.length) % list.length;
+    const [name] = list[cur];
+    lbImg.src = "gallery/" + album.id + "/full/" + name;
+    lbImg.alt = album.title + " 사진 " + (cur + 1);
+    lbCap.textContent = album.title + " · " + (cur + 1) + " / " + list.length;
+    [cur + 1, cur - 1].forEach(j => { const p = list[(j + list.length) % list.length]; if (p) new Image().src = "gallery/" + album.id + "/full/" + p[0]; });
+  }
+  function open(a, i, btn) { album = a; list = a.photos; lastBtn = btn; lb.hidden = false; document.body.style.overflow = "hidden"; show(i); lb.querySelector(".lb-close").focus(); }
+  function close() { lb.hidden = true; document.body.style.overflow = ""; lbImg.removeAttribute("src"); if (lastBtn) lastBtn.focus(); }
+  lb.addEventListener("click", e => {
+    const act = e.target.closest("[data-lb]");
+    if (act) { const a = act.dataset.lb; if (a === "close") close(); else show(cur + (a === "next" ? 1 : -1)); }
+    else if (e.target === lb) close();
+  });
+  document.addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") show(cur + 1);
+    else if (e.key === "ArrowLeft") show(cur - 1);
+  });
+  let x0 = null;
+  lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
+  GALLERY.forEach(a => {
+    const sec = document.createElement("div");
+    const head = document.createElement("div"); head.className = "album-head";
+    const h = document.createElement("h3"); h.textContent = a.title;
+    const meta = document.createElement("span"); meta.textContent = a.date + " · " + a.place + " · 사진 " + a.photos.length + "장";
+    head.append(h, meta);
+    const grid = document.createElement("div"); grid.className = "album-grid";
+    let shown = 0;
+    const more = document.createElement("button"); more.type = "button"; more.className = "album-more";
+    function addMore() {
+      a.photos.slice(shown, shown + PAGE).forEach((p, k) => {
+        const i = shown + k;
+        const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", a.title + " 사진 " + (i + 1) + " 크게 보기");
+        const img = document.createElement("img"); img.loading = "lazy"; img.src = "gallery/" + a.id + "/thumb/" + p[0]; img.alt = "";
+        b.appendChild(img); b.addEventListener("click", () => open(a, i, b)); grid.appendChild(b);
+      });
+      shown = Math.min(shown + PAGE, a.photos.length);
+      more.hidden = shown >= a.photos.length;
+      more.textContent = "사진 더 보기 (" + (a.photos.length - shown) + "장 남음)";
+    }
+    more.addEventListener("click", addMore);
+    addMore();
+    sec.append(head, grid, more); box.appendChild(sec);
+  });
+}

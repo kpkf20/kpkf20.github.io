@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="site.css?v=20261203">
+<link rel="stylesheet" href="site.css?v=20261203g">
 </head>
 <body class="page-sub">
 <div class="site" style="font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: #0F2A4A; background: #FFFFFF; letter-spacing: -0.01em; line-height: 1.6">
@@ -189,9 +189,16 @@
 <div style="display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em">GALLERY</span>
 <h2 style="margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -0.03em">갤러리</h2>
+<p style="margin: 0; font-size: 17px; color: #5A6472">사진을 누르면 크게 볼 수 있습니다.</p>
 </div>
-<div style="padding: 48px 24px; border-radius: 16px; border: 1px dashed #C9D0DA; text-align: center; color: #5A6472; font-size: 16px; line-height: 1.8">행사·교육 현장 사진을 준비하고 있습니다.<br>협회장배 전국대회 사진도 곧 올라옵니다.</div>
+<div id="gallery-albums" style="display: flex; flex-direction: column; gap: 56px"></div>
 </section>
+<div id="lightbox" class="lb" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+<button type="button" class="lb-close" data-lb="close" aria-label="닫기">×</button>
+<button type="button" class="lb-nav lb-prev" data-lb="prev" aria-label="이전 사진">‹</button>
+<figure class="lb-fig"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+<button type="button" class="lb-nav lb-next" data-lb="next" aria-label="다음 사진">›</button>
+</div>
 </main>
 <footer style="background: #0B1F38; color: #B7C3D3">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 20px; font-size: 14px">
@@ -201,7 +208,7 @@
 </div>
 </footer>
 </div>
-<script src="data.js?v=20261203"></script>
-<script src="site.js?v=20261203"></script>
+<script src="data.js?v=20261203g"></script>
+<script src="site.js?v=20261203g"></script>
 </body>
 </html>

@@ -126,3 +126,25 @@ a:focus-visible,button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2p
   .hero-poster img{max-height:340px}
 }
 @media (prefers-reduced-motion:reduce){.hero-slide,.hero-slide.is-active{transition:none;transform:none}}
+
+/* ---- 갤러리 ---- */
+.album-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 16px;padding-bottom:16px;border-bottom:2px solid #0F2A4A}
+.album-head h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.album-head span{font-size:15px;color:#5A6472}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:20px}
+.album-grid button{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:10px;overflow:hidden;background:#E8EEF6;cursor:zoom-in}
+.album-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.album-grid button:hover img{transform:scale(1.05)}
+.album-grid button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.album-more{display:block;margin:24px auto 0;min-height:52px;padding:0 32px;border-radius:10px;border:1px solid #C9D0DA;background:#FFFFFF;color:#0F2A4A;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.album-more:hover{border-color:#0F2A4A}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(5,14,28,.94);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:calc(100% - 140px);max-height:calc(100% - 40px)}
+.lb-fig img{max-width:100%;max-height:calc(100vh - 100px);object-fit:contain;border-radius:6px}
+.lb-fig figcaption{color:#D5DCE6;font-size:15px}
+.lb-close{position:absolute;top:12px;right:12px;width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#FFFFFF;font-size:32px;line-height:1;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#FFFFFF;font-size:36px;line-height:1;cursor:pointer}
+.lb-prev{left:16px}.lb-next{right:16px}
+.lb-close:hover,.lb-nav:hover{background:rgba(255,255,255,.25)}
+@media (max-width:640px){.album-grid{grid-template-columns:repeat(3,1fr);gap:4px}.album-grid button{border-radius:4px}.lb-fig{max-width:100%}.lb-nav{top:auto;bottom:16px;transform:none}}
